@@ -279,15 +279,19 @@
       <div>
         <h2>Book a free intro call</h2>
         <p class="section-intro">Tell me a little about what you need and I'll get back to you within a day to find a time.</p>
-        <!-- EDIT: replace with your real email address -->
-        <p class="alt">Prefer email? <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p class="alt">Prefer email? <a href="mailto:ellaabennison@gmail.com">ellaabennison@gmail.com</a></p>
         <p class="small">Your details are only used to reply to your enquiry.</p>
       </div>
-      <!-- EDIT: sign up free at formspree.io, create a form, and replace YOUR_FORM_ID below -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <!-- Sends enquiries to your Gmail via FormSubmit (formsubmit.co).
+           The first submission triggers a one-time activation email; click the link in it.
+           After that, you can swap the address below for the random alias FormSubmit gives you. -->
+      <form action="https://formsubmit.co/ellaabennison@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New tutoring enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="row">
-          <label>Ella Bennison<input name="name" required autocomplete="name"></label>
-          <label>ellaabennison@gmail.com<input type="email" name="email" required autocomplete="email"></label>
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
         </div>
         <div class="row">
           <label>Level
