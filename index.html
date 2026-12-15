@@ -127,6 +127,109 @@
 
   footer{background:var(--ink);color:#8e93a0;font-size:14px;padding:24px 0 40px;border-top:1px solid #2e3546}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  #form-msg{min-height:1.4em;margin:0;font-size:15px;color:var(--paper)}
+  #form-msg.bad{color:#ffb4a0}
+  button:disabled{opacity:.6;cursor:wait}
+
+  /* ===== Admin (only shown at /#admin) ===== */
+  [hidden]{display:none!important}
+  body.is-admin>header.nav,body.is-admin>main,body.is-admin>footer{display:none}
+  #adm{min-height:100vh;background:var(--paper)}
+  .adm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .adm-top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper)}
+  .adm-bar{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+  .adm-bar .brand{color:var(--paper);font-size:20px}
+  .adm-status{flex:1;font-size:14px;color:#b9bcc6}
+  .adm-status.bad{color:#ffb4a0}
+  .adm-bar a{color:#b9bcc6;font-size:14px}
+  .adm-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px}
+  .adm-tabs a{flex:none;color:#b9bcc6;text-decoration:none;font-size:15px;padding:8px 14px;border-radius:999px}
+  .adm-tabs a:hover{color:var(--paper)}
+  .adm-tabs a.on{background:var(--paper);color:var(--ink);font-weight:600}
+  .adm-tabs b{background:var(--accent);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;margin-left:6px}
+  .adm-tabs b:empty{display:none}
+  .adm-tab{padding:32px 0 72px}
+  .adm-tab h2{font-size:clamp(28px,3vw,36px);margin:0 0 6px}
+  .adm-sub{color:var(--ink-soft);margin:0 0 22px;max-width:44em}
+  .adm-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+  #adm .adm-tools input,#adm .adm-tools select{width:auto;flex:1 1 180px;max-width:300px}
+  #adm label{display:grid;gap:5px;font-size:14px;color:var(--ink-soft)}
+  #adm input,#adm select,#adm textarea{font:inherit;font-size:16px;color:var(--ink);background:#fffdf8;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  #adm textarea{min-height:90px}
+  #adm input:focus,#adm select:focus,#adm textarea:focus{outline:none;border-color:var(--accent)}
+  #adm button{justify-self:auto}
+  .adm-btn,.adm-ghost,.adm-danger,.adm-mini{font:inherit;font-weight:600;cursor:pointer;border-radius:999px}
+  .adm-btn{background:var(--accent);color:#fff;border:0;padding:11px 20px;font-size:15px}
+  .adm-btn:hover{background:#c94a1f}
+  .adm-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:10px 18px;font-size:15px}
+  .adm-ghost:hover{background:var(--ink);color:var(--paper)}
+  .adm-top .adm-ghost{color:var(--paper);border-color:#4a5263;padding:6px 14px;font-size:14px}
+  .adm-danger{background:transparent;color:#b42318;border:1.5px solid transparent;padding:10px 14px;font-size:15px;margin-left:auto}
+  .adm-danger:hover{border-color:#b42318}
+  .adm-mini{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:5px 12px;font-size:13.5px;min-height:34px}
+  .adm-mini:hover{border-color:var(--ink)}
+  .adm-mini.go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .adm-scroll{overflow-x:auto}
+  .adm-t{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);font-size:15px}
+  .adm-t th{text-align:left;font-size:13px;color:var(--ink-soft);font-weight:600;background:var(--paper-2);padding:10px 14px}
+  .adm-t td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+  .adm-t small{display:block;color:var(--ink-soft);font-size:13.5px}
+  .adm-acts{display:flex;flex-wrap:wrap;gap:6px}
+  .adm-pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--paper-2);white-space:nowrap}
+  .adm-pill.hot{background:var(--accent);color:#fff}
+  .adm-pill.ok{background:#dcefe2;color:#1e5c37}
+  .adm-owe{color:#b42318;font-weight:600}
+  .adm-empty{padding:28px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink-soft);text-align:center;margin:0}
+  .adm-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-bottom:28px;align-items:end}
+  .adm-label{margin:0;color:var(--ink-soft);font-size:15px}
+  .adm-big{font-family:var(--display);font-size:clamp(46px,6vw,76px);font-weight:600;margin:6px 0 16px;line-height:1}
+  .adm-hl{background:#ffd84a;color:#1c2230;padding:0 .14em}
+  .adm-meter{height:10px;background:var(--paper-2);border-radius:99px;overflow:hidden}
+  .adm-meter i{display:block;height:100%;background:var(--accent)}
+  .adm-note{font-size:15px;color:var(--ink-soft);margin:10px 0 0}
+  .adm-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .adm-fig,.adm-card{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .adm-fig span{font-size:14px;color:var(--ink-soft)}
+  .adm-fig b{display:block;font-family:var(--display);font-size:30px;line-height:1.15}
+  .adm-fig small{font-size:13px;color:var(--ink-soft)}
+  .adm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-bottom:18px}
+  .adm-card h3{font-family:var(--display);font-size:22px;margin:0 0 6px}
+  .adm-card.warn{border-color:var(--accent)}
+  a.adm-card{display:block;text-decoration:none;font-weight:600;margin-bottom:18px}
+  .adm-list{list-style:none;margin:0;padding:0}
+  .adm-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .adm-list li:first-child{border-top:0}
+  .adm-total{font-size:15px;color:var(--ink-soft);margin:-8px 0 16px}
+  .adm-total b{color:var(--ink)}
+  .adm-login{max-width:420px;margin:72px auto;background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px}
+  .adm-login h2{margin:0;font-size:30px}
+  .adm-login p{margin:0;color:var(--ink-soft);font-size:15px}
+  .adm-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .adm-grid2 .wide{grid-column:1/-1}
+  #adm dialog{border:0;border-radius:16px;padding:0;width:min(660px,94vw);max-height:90vh;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+  #adm dialog::backdrop{background:rgba(28,34,48,.55)}
+  #adm dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
+  .adm-dbody{padding:24px;overflow:auto}
+  .adm-dbody h3{font-family:var(--display);font-size:26px;margin:0 0 16px}
+  .adm-actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 24px;border-top:1px solid var(--line);background:var(--paper-2)}
+  .adm-pre{background:#fffdf8;border:1px solid var(--line);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;max-height:42vh;overflow:auto;margin:14px 0 0}
+  .adm-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+  .adm-setup .adm-card{display:grid;gap:12px;align-content:start}
+  .adm-setup .adm-card p{margin:0;font-size:15px;color:var(--ink-soft)}
+  .adm-row{display:flex;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    .adm-hero,.adm-grid2{grid-template-columns:1fr}
+    .adm-t.stack thead{display:none}
+    .adm-t.stack tr{display:grid;padding:10px 12px;border-top:1px solid var(--line)}
+    .adm-t.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}
+    .adm-t.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--ink-soft);font-size:13px}
+    .adm-t.stack td:empty{display:none}
+  }
+  #adm-print{display:none}
+  @media print{
+    body.printing>*{display:none!important}
+    body.printing>#adm-print{display:block!important;font:11pt/1.5 var(--mono);white-space:pre-wrap;color:#000;background:#fff}
+  }
 </style>
 </head>
 <body>
@@ -311,6 +414,7 @@
         </div>
         <label>What would you like help with?<textarea name="message" required></textarea></label>
         <button type="submit">Send enquiry</button>
+        <p id="form-msg" role="status"></p>
       </form>
     </div>
   </section>
@@ -323,5 +427,689 @@
   </div>
 </footer>
 
+<!-- ===================== ADMIN (open yoursite/#admin) ===================== -->
+<div id="adm" hidden>
+  <header class="adm-top">
+    <div class="adm-wrap adm-bar">
+      <strong class="brand">Ella<span>.</span>admin</strong>
+      <span id="adm-status" class="adm-status" role="status"></span>
+      <a href="#top">View site</a>
+      <button type="button" id="adm-logout" class="adm-ghost" hidden>Sign out</button>
+    </div>
+    <nav class="adm-wrap adm-tabs" id="adm-tabs" hidden>
+      <a href="#admin" data-tab="overview">Overview</a>
+      <a href="#admin-students" data-tab="students">Students</a>
+      <a href="#admin-lessons" data-tab="lessons">Lessons</a>
+      <a href="#admin-payments" data-tab="payments">Payments</a>
+      <a href="#admin-expenses" data-tab="expenses">Expenses</a>
+      <a href="#admin-enquiries" data-tab="enquiries">Enquiries<b id="adm-enq-n"></b></a>
+      <a href="#admin-setup" data-tab="setup">Setup</a>
+    </nav>
+  </header>
+
+  <div class="adm-wrap">
+    <form id="adm-login" class="adm-login" hidden>
+      <h2>Sign in</h2>
+      <p>Your tutoring admin. Only you can see this.</p>
+      <label>Password<input id="adm-pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="adm-btn">Sign in</button>
+      <p id="adm-login-msg" role="alert"></p>
+    </form>
+
+    <div id="adm-app" hidden>
+      <div class="adm-tab" data-tab="overview"><div id="ov"></div></div>
+
+      <div class="adm-tab" data-tab="students">
+        <h2>Students</h2>
+        <p class="adm-sub">Everyone you teach, their rate, and what they owe.</p>
+        <div class="adm-tools">
+          <input id="st-q" type="search" placeholder="Search students" aria-label="Search students">
+          <button type="button" class="adm-btn" data-act="add" data-col="students">Add student</button>
+        </div>
+        <div id="st-list"></div>
+      </div>
+
+      <div class="adm-tab" data-tab="lessons">
+        <h2>Lessons</h2>
+        <p class="adm-sub">Book lessons (including weekly repeats), then mark them done to charge for them.</p>
+        <div class="adm-tools">
+          <select id="ls-st" aria-label="Filter by student"><option value="">All students</option></select>
+          <select id="ls-status" aria-label="Filter by status">
+            <option value="">All statuses</option><option>Scheduled</option><option>Done</option>
+            <option>Late cancel (charged)</option><option>Cancelled (not charged)</option><option>No-show (charged)</option>
+          </select>
+          <button type="button" class="adm-btn" data-act="add" data-col="lessons">Add lesson</button>
+        </div>
+        <div id="ls-list"></div>
+      </div>
+
+      <div class="adm-tab" data-tab="payments">
+        <h2>Payments</h2>
+        <p class="adm-sub">Money you've received. This is what counts towards the £1,000 trading allowance.</p>
+        <div class="adm-tools"><button type="button" class="adm-btn" data-act="add" data-col="payments">Record payment</button></div>
+        <div id="pm-list"></div>
+      </div>
+
+      <div class="adm-tab" data-tab="expenses">
+        <h2>Expenses</h2>
+        <p class="adm-sub">Business costs such as software, resources, travel, your DBS check and insurance. Keep the receipts.</p>
+        <div class="adm-tools"><button type="button" class="adm-btn" data-act="add" data-col="expenses">Add expense</button></div>
+        <div id="ex-list"></div>
+      </div>
+
+      <div class="adm-tab" data-tab="enquiries">
+        <h2>Enquiries</h2>
+        <p class="adm-sub">Messages from your website's contact form appear here automatically. You can also add ones that came by text or word of mouth.</p>
+        <div class="adm-tools">
+          <button type="button" class="adm-btn" data-act="add" data-col="enquiries">Add enquiry</button>
+          <button type="button" class="adm-ghost" id="enq-refresh">Check for new</button>
+        </div>
+        <div id="eq-list"></div>
+      </div>
+
+      <div class="adm-tab" data-tab="setup">
+        <h2>Setup</h2>
+        <p class="adm-sub">Details for your invoices, your tax set-aside, and backups.</p>
+        <div class="adm-setup">
+          <form class="adm-card" id="set-form">
+            <h3>Invoice details</h3>
+            <label>Your name<input id="set-name" autocomplete="name"></label>
+            <label>Business name<input id="set-business" placeholder="Ella Bennison Tutoring"></label>
+            <label>Email on invoices<input id="set-email" type="email"></label>
+            <label>Payment details shown on invoices<textarea id="set-bank" placeholder="Bank transfer to: Name, sort code, account number"></textarea></label>
+            <label>Terms<textarea id="set-terms" placeholder="Payment due within 7 days. Cancellations with under 24 hours' notice are charged in full."></textarea></label>
+            <label>Set aside for tax (% of profit)<input id="set-aside" type="number" min="0" max="60" step="1"></label>
+            <button type="submit" class="adm-btn">Save setup</button>
+          </form>
+          <div class="adm-card">
+            <h3>Backups and exports</h3>
+            <p>Your data is saved online and synced across devices. A safety copy is also kept for each day you make changes. You can download your own copy too.</p>
+            <div class="adm-row">
+              <button type="button" class="adm-ghost" id="bk-json">Download backup</button>
+              <button type="button" class="adm-ghost" id="bk-csv">Download CSVs for tax</button>
+            </div>
+            <label>Restore from a backup file<input type="file" id="bk-file" accept=".json,application/json"></label>
+            <div id="bk-confirm" hidden class="adm-row">
+              <button type="button" class="adm-btn" id="bk-apply">Replace all data with this backup</button>
+              <button type="button" class="adm-ghost" id="bk-cancel">Cancel</button>
+            </div>
+            <p id="bk-msg"></p>
+            <p id="set-stats"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="adm-dlg">
+    <form id="adm-form">
+      <div class="adm-dbody" id="adm-dlg-body"></div>
+      <div class="adm-actions">
+        <button type="submit" class="adm-btn">Save</button>
+        <button type="button" class="adm-ghost" id="adm-cancel">Cancel</button>
+        <button type="button" class="adm-danger" id="adm-del">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="adm-inv">
+    <form method="dialog" onsubmit="return false">
+      <div class="adm-dbody">
+        <h3>Invoice</h3>
+        <div class="adm-grid2">
+          <label class="wide">Student<select id="inv-st"></select></label>
+          <label>From<input type="date" id="inv-from"></label>
+          <label>To<input type="date" id="inv-to"></label>
+        </div>
+        <pre id="inv-out" class="adm-pre"></pre>
+      </div>
+      <div class="adm-actions">
+        <button type="button" class="adm-btn" id="inv-copy">Copy text</button>
+        <button type="button" class="adm-ghost" id="inv-print">Print or save PDF</button>
+        <button type="button" class="adm-ghost" id="inv-dl">Download .txt</button>
+        <button type="button" class="adm-ghost" id="inv-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<div id="adm-print"></div>
+
+<script>
+/* ---------- Contact form: saves to your admin and emails you ---------- */
+{
+  const cf = document.querySelector('#contact form');
+  const msg = document.getElementById('form-msg');
+  cf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(cf).entries());
+    const btn = cf.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    msg.className = ''; msg.textContent = '';
+    let saved = false, emailed = false;
+    try {
+      const r = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.status === 400 || r.status === 429) {
+        const j = await r.json().catch(() => ({}));
+        msg.className = 'bad'; msg.textContent = j.error || 'Something went wrong.';
+        btn.disabled = false; btn.textContent = 'Send enquiry';
+        return;
+      }
+      saved = r.ok;
+    } catch {}
+    try {
+      const r = await fetch(cf.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body)
+      });
+      emailed = r.ok;
+    } catch {}
+    btn.disabled = false; btn.textContent = 'Send enquiry';
+    if (saved || emailed) {
+      cf.reset();
+      msg.textContent = "Thanks! Your message has been sent. I'll reply within a day.";
+    } else {
+      msg.className = 'bad';
+      msg.textContent = 'Sorry, that didn\'t send. Please email me instead.';
+    }
+  });
+}
+
+/* ---------- Admin ---------- */
+{
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = () => ymd(new Date());
+  const pd = (s) => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmtD = (s) => { const d = pd(s); return d ? d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : ''; };
+  const fmtL = (s) => { const d = pd(s); return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+  const gbp = (n) => '£' + (Math.round((+n || 0) * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const sum = (a, f) => a.reduce((t, x) => t + (+f(x) || 0), 0);
+  const byDT = (a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || ''));
+  const byName = (a, b) => (a.name || '').localeCompare(b.name || '');
+  const taxYear = () => {
+    const t = new Date();
+    const y = t.getMonth() > 3 || (t.getMonth() === 3 && t.getDate() >= 6) ? t.getFullYear() : t.getFullYear() - 1;
+    return { start: y + '-04-06', end: (y + 1) + '-04-05', label: y + '/' + String(y + 1).slice(2), endYear: y + 1 };
+  };
+
+  const LISTS = ['students', 'lessons', 'payments', 'expenses'];
+  const TABS = ['overview', 'students', 'lessons', 'payments', 'expenses', 'enquiries', 'setup'];
+  const LEVELS = ['GCSE', 'A-level', 'University', 'Adult', 'Other'];
+  const STATUSES = ['Scheduled', 'Done', 'Late cancel (charged)', 'Cancelled (not charged)', 'No-show (charged)'];
+  const CHARGED = new Set(['Done', 'Late cancel (charged)', 'No-show (charged)']);
+
+  // [key, label, type, required, options]
+  const F = {
+    students: [['name', 'Name', 'text', 1], ['level', 'Level', 'select', 0, LEVELS], ['subject', 'Subject'], ['board', 'Exam board'],
+      ['rate', 'Rate per hour (£)', 'number'], ['status', 'Status', 'select', 0, ['Active', 'Paused', 'Finished']],
+      ['email', 'Student email', 'email'], ['phone', 'Student phone', 'tel'], ['parent', 'Parent or guardian'],
+      ['parentContact', 'Parent email or phone'], ['notes', 'Notes', 'textarea']],
+    lessons: [['student', 'Student', 'student', 1], ['date', 'Date', 'date', 1], ['time', 'Start time', 'time'],
+      ['mins', 'Length (minutes)', 'number'], ['status', 'Status', 'select', 0, STATUSES],
+      ['fee', 'Fee (£), blank uses their rate', 'number'], ['topics', 'Topics covered', 'textarea'],
+      ['homework', 'Homework set', 'textarea'], ['notes', 'Private notes', 'textarea']],
+    payments: [['student', 'Student', 'student', 1], ['date', 'Date received', 'date', 1], ['amount', 'Amount (£)', 'number', 1],
+      ['method', 'Method', 'select', 0, ['Bank transfer', 'Cash', 'Card', 'Platform', 'Other']], ['note', 'Note', 'textarea']],
+    expenses: [['date', 'Date', 'date', 1], ['desc', 'What for', 'text', 1],
+      ['category', 'Category', 'select', 0, ['Equipment', 'Software', 'Travel', 'Resources', 'Training', 'DBS and insurance', 'Other']],
+      ['amount', 'Amount (£)', 'number', 1]],
+    enquiries: [['date', 'Date', 'date', 1], ['name', 'Name', 'text', 1], ['email', 'Email', 'email'], ['phone', 'Phone', 'tel'],
+      ['level', 'Level', 'select', 0, LEVELS], ['subject', 'Subject'], ['status', 'Status', 'select', 0, ['New', 'Contacted', 'Booked', 'Declined']],
+      ['message', 'Message', 'textarea']],
+  };
+  const DEF = (col) => ({
+    students: { status: 'Active', rate: 30 },
+    lessons: { date: today(), mins: 60, status: 'Scheduled' },
+    payments: { date: today(), method: 'Bank transfer' },
+    expenses: { date: today(), category: 'Other' },
+    enquiries: { date: today(), status: 'New' },
+  })[col];
+  const NOUN = { students: 'student', lessons: 'lesson', payments: 'payment', expenses: 'expense', enquiries: 'enquiry' };
+
+  let S = null, ENQ = [], tab = 'overview', booting = false;
+
+  /* --- API --- */
+  async function api(path, opt = {}) {
+    const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opt });
+    let j = {};
+    try { j = await r.json(); } catch {}
+    if (!r.ok) { const err = new Error(j.error || 'Error ' + r.status); err.status = r.status; err.body = j; throw err; }
+    return j;
+  }
+  const norm = (d) => { d = d || {}; LISTS.forEach((k) => { if (!Array.isArray(d[k])) d[k] = []; }); d.settings = d.settings || {}; d.v = d.v || 0; return d; };
+  function setStatus(t, bad) { const el = $('#adm-status'); el.textContent = t || ''; el.classList.toggle('bad', !!bad); }
+
+  let saving = false, pending = false;
+  function commit() { render(); queueSave(); }
+  async function queueSave() {
+    if (saving) { pending = true; return; }
+    saving = true; setStatus('Saving…');
+    try {
+      const { v, savedAt, ...data } = S;
+      const r = await api('/api/data', { method: 'PUT', body: JSON.stringify({ baseV: S.v, data }) });
+      S.v = r.v; S.savedAt = r.savedAt; setStatus('All changes saved');
+    } catch (err) {
+      if (err.status === 409) { S = norm(err.body.current); render(); setStatus('Your data changed on another device, so it was reloaded. Please redo your last change.', true); pending = false; }
+      else if (err.status === 401) { showLogin('You were signed out, so your last change was not saved. Sign in and redo it.'); pending = false; }
+      else setStatus("Couldn't save: " + err.message, true);
+    }
+    saving = false;
+    if (pending) { pending = false; queueSave(); }
+  }
+  async function putEnq(rec) {
+    try {
+      await api('/api/enquiries', { method: 'PUT', body: JSON.stringify(rec) });
+      const i = ENQ.findIndex((x) => x.id === rec.id);
+      if (i >= 0) ENQ[i] = rec; else ENQ.push(rec);
+      render(); setStatus('All changes saved');
+    } catch (err) { setStatus("Couldn't save: " + err.message, true); }
+  }
+
+  /* --- Routing and sign-in --- */
+  function route() {
+    const h = location.hash.slice(1);
+    const isAdm = h === 'admin' || h.startsWith('admin-');
+    document.body.classList.toggle('is-admin', isAdm);
+    $('#adm').hidden = !isAdm;
+    if (!isAdm) return;
+    tab = h.startsWith('admin-') ? h.slice(6) : 'overview';
+    if (!TABS.includes(tab)) tab = 'overview';
+    window.scrollTo(0, 0);
+    if (S === null) boot();
+    else { if (tab === 'setup') fillSetup(); render(); }
+  }
+  async function boot() {
+    if (booting) return;
+    booting = true; setStatus('Loading…');
+    try {
+      const [d, e] = await Promise.all([api('/api/data'), api('/api/enquiries')]);
+      S = norm(d); ENQ = Array.isArray(e) ? e : [];
+      showApp(); setStatus('');
+    } catch (err) {
+      setStatus('');
+      if (err.status === 401) showLogin();
+      else if (err.status === 404 || !err.status) showLogin("Can't reach the backend. It only works once the site is deployed on Vercel.");
+      else showLogin(err.message);
+    }
+    booting = false;
+  }
+  function showLogin(m) {
+    S = null; ENQ = [];
+    $('#adm-app').hidden = true; $('#adm-tabs').hidden = true; $('#adm-logout').hidden = true;
+    $('#adm-login').hidden = false; $('#adm-login-msg').textContent = m || '';
+    setTimeout(() => $('#adm-pw').focus(), 50);
+  }
+  function showApp() {
+    $('#adm-login').hidden = true; $('#adm-app').hidden = false; $('#adm-tabs').hidden = false; $('#adm-logout').hidden = false;
+    fillSetup(); render();
+  }
+  $('#adm-login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#adm-login-msg').textContent = 'Signing in…';
+    try {
+      await api('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#adm-pw').value }) });
+      $('#adm-pw').value = ''; $('#adm-login-msg').textContent = '';
+      boot();
+    } catch (err) { $('#adm-login-msg').textContent = err.status === 404 ? "Can't reach the backend. Is the site deployed on Vercel?" : err.message; }
+  });
+  $('#adm-logout').addEventListener('click', async () => {
+    try { await api('/api/login', { method: 'DELETE' }); } catch {}
+    showLogin('Signed out.');
+  });
+
+  /* --- Calculations --- */
+  const stu = (id) => S.students.find((s) => s.id === id);
+  const stName = (id) => (stu(id) || {}).name || 'Deleted student';
+  const charge = (l) => (CHARGED.has(l.status) ? +l.fee || 0 : 0);
+  const balance = (id) => sum(S.lessons.filter((l) => l.student === id), charge) - sum(S.payments.filter((p) => p.student === id), (p) => p.amount);
+
+  /* --- Small render helpers --- */
+  const btn = (act, label, id, col, cls = '', extra = '') =>
+    `<button type="button" class="adm-mini ${cls}" data-act="${act}" data-id="${esc(id || '')}" data-col="${col || ''}" ${extra}>${label}</button>`;
+  function table(heads, rows, empty) {
+    if (!rows.length) return `<p class="adm-empty">${empty}</p>`;
+    return `<div class="adm-scroll"><table class="adm-t stack"><thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c, i) => `<td data-l="${heads[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  const pill = (s) => {
+    const cls = s === 'New' || s === 'Scheduled' ? 'hot' : CHARGED.has(s) || s === 'Booked' || s === 'Active' ? 'ok' : '';
+    return `<span class="adm-pill ${cls}">${esc(s)}</span>`;
+  };
+  const cut = (s, n = 70) => { s = String(s || ''); return esc(s.length > n ? s.slice(0, n) + '…' : s); };
+
+  /* --- Views --- */
+  function rOverview() {
+    const ty = taxYear(), inTY = (d) => d >= ty.start && d <= ty.end, t = today(), mon = t.slice(0, 7);
+    const income = sum(S.payments.filter((p) => inTY(p.date)), (p) => p.amount);
+    const spent = sum(S.expenses.filter((x) => inTY(x.date)), (x) => x.amount);
+    const pct = S.settings.setAside === '' || S.settings.setAside == null ? 20 : +S.settings.setAside;
+    const aside = Math.max(0, income - spent) * pct / 100;
+    const owing = S.students.map((s) => ({ s, b: balance(s.id) })).filter((x) => x.b > 0.005).sort((a, b) => b.b - a.b);
+    const monthL = S.lessons.filter((l) => (l.date || '').startsWith(mon));
+    const taught = monthL.filter((l) => CHARGED.has(l.status)).length;
+    const booked = monthL.filter((l) => l.status === 'Scheduled').length;
+    const up = S.lessons.filter((l) => l.status === 'Scheduled' && l.date >= t).sort(byDT).slice(0, 8);
+    const late = S.lessons.filter((l) => l.status === 'Scheduled' && l.date < t).sort(byDT);
+    const newE = ENQ.filter((e) => e.status === 'New').length;
+    const fig = (label, val, note) => `<div class="adm-fig"><span>${label}</span><b>${val}</b>${note ? `<small>${note}</small>` : ''}</div>`;
+    const lessonLi = (l) => `<li><span><b>${esc(fmtD(l.date))}${l.time ? ' · ' + esc(l.time) : ''}</b> &nbsp;${esc(stName(l.student))}</span>
+      <span class="adm-acts">${btn('done', 'Mark done', l.id, '', 'go')}${btn('edit', 'Edit', l.id, 'lessons')}</span></li>`;
+
+    $('#ov').innerHTML = `
+      <div class="adm-hero">
+        <div>
+          <p class="adm-label">Income received, tax year ${ty.label}</p>
+          <p class="adm-big"><span class="adm-hl">${gbp(income)}</span></p>
+          <div class="adm-meter" aria-hidden="true"><i style="width:${Math.min(100, income / 10)}%"></i></div>
+          <p class="adm-note">${income > 1000
+            ? `You're over the £1,000 trading allowance. Register for Self Assessment by 5 October ${ty.endYear} if you haven't already.`
+            : `${gbp(1000 - income)} left before the £1,000 trading allowance. Go over it and you'll need to register for Self Assessment.`}</p>
+        </div>
+        <div class="adm-figs">
+          ${fig('Owed to you', gbp(sum(owing, (x) => x.b)), owing.length ? owing.length + ' student' + (owing.length > 1 ? 's' : '') : 'All paid up')}
+          ${fig('Put aside for tax', gbp(aside), pct + '% of profit, rough estimate')}
+          ${fig('Expenses this tax year', gbp(spent))}
+          ${fig('Lessons this month', taught + ' taught', booked + ' still booked')}
+        </div>
+      </div>
+      ${newE ? `<a class="adm-card warn" href="#admin-enquiries">${newE} new enquir${newE === 1 ? 'y' : 'ies'} waiting →</a>` : ''}
+      ${late.length ? `<div class="adm-card warn" style="margin-bottom:18px"><h3>Lessons to update</h3>
+        <p class="adm-note" style="margin:0 0 8px">These are in the past but still marked Scheduled. Mark them done so they're charged.</p>
+        <ul class="adm-list">${late.map(lessonLi).join('')}</ul></div>` : ''}
+      <div class="adm-cols">
+        <div class="adm-card"><h3>Coming up</h3>
+          ${up.length ? `<ul class="adm-list">${up.map(lessonLi).join('')}</ul>` : `<p class="adm-note">Nothing booked. ${btn('add', 'Add a lesson', '', 'lessons')}</p>`}</div>
+        <div class="adm-card"><h3>Who owes you</h3>
+          ${owing.length ? `<ul class="adm-list">${owing.map(({ s, b }) => `<li><span>${esc(s.name)} &nbsp;<span class="adm-owe">${gbp(b)}</span></span>
+            <span class="adm-acts">${btn('pay', 'Record payment', s.id, '', 'go')}${btn('invoice', 'Invoice', s.id)}</span></li>`).join('')}</ul>`
+            : `<p class="adm-note">Nobody owes you anything right now.</p>`}</div>
+      </div>
+      ${S.students.length ? '' : `<p class="adm-empty">Start by adding your first student. ${btn('add', 'Add student', '', 'students', 'go')}</p>`}`;
+  }
+
+  function rStudents() {
+    const q = $('#st-q').value.trim().toLowerCase();
+    const order = { Active: 0, Paused: 1, Finished: 2 };
+    const list = S.students
+      .filter((s) => !q || [s.name, s.subject, s.parent, s.email].join(' ').toLowerCase().includes(q))
+      .sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || byName(a, b));
+    $('#st-list').innerHTML = table(['Student', 'Rate', 'Lessons', 'Balance', 'Status', ''],
+      list.map((s) => {
+        const b = balance(s.id), n = S.lessons.filter((l) => l.student === s.id && CHARGED.has(l.status)).length;
+        return [`<b>${esc(s.name)}</b><small>${esc([s.level, s.subject, s.board].filter(Boolean).join(' · '))}</small>${s.parent ? `<small>Parent: ${esc(s.parent)}</small>` : ''}`,
+          s.rate !== '' && s.rate != null ? gbp(s.rate) + '/hr' : '',
+          String(n),
+          b > 0.005 ? `<span class="adm-owe">${gbp(b)} owed</span>` : b < -0.005 ? `${gbp(-b)} in credit` : 'Paid up',
+          pill(s.status || 'Active'),
+          `<span class="adm-acts">${btn('edit', 'Edit', s.id, 'students')}${btn('lesson', '+ Lesson', s.id)}${btn('pay', 'Payment', s.id)}${btn('invoice', 'Invoice', s.id)}</span>`];
+      }),
+      q ? 'No students match that search.' : 'No students yet. Add your first one above.');
+  }
+
+  function studentOptions(sel, withAll) {
+    if (document.activeElement === sel) return;
+    const keep = sel.value;
+    sel.innerHTML = (withAll ? '<option value="">All students</option>' : '') +
+      S.students.slice().sort(byName).map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+    sel.value = keep;
+    if (sel.value !== keep) sel.value = withAll ? '' : (sel.options[0] || {}).value || '';
+  }
+
+  function rLessons() {
+    studentOptions($('#ls-st'), true);
+    const fs = $('#ls-st').value, ft = $('#ls-status').value;
+    const list = S.lessons.filter((l) => (!fs || l.student === fs) && (!ft || l.status === ft)).sort((a, b) => byDT(b, a));
+    $('#ls-list').innerHTML = table(['Date', 'Student', 'Status', 'Fee', 'Topics', ''],
+      list.map((l) => [`<b>${esc(fmtL(l.date))}</b><small>${esc([l.time, (l.mins || 60) + ' min'].filter(Boolean).join(' · '))}</small>`,
+        esc(stName(l.student)), pill(l.status || 'Scheduled'),
+        CHARGED.has(l.status) ? gbp(l.fee) : `<small>${gbp(l.fee)}</small>`,
+        cut(l.topics),
+        `<span class="adm-acts">${l.status === 'Scheduled' ? btn('done', 'Mark done', l.id, '', 'go') : ''}${btn('edit', 'Edit', l.id, 'lessons')}</span>`]),
+      fs || ft ? 'No lessons match these filters.' : 'No lessons yet. Add one above. You can repeat it weekly.');
+  }
+
+  function rPayments() {
+    const ty = taxYear();
+    const list = S.payments.slice().sort((a, b) => byDT(b, a));
+    const tyTotal = sum(list.filter((p) => p.date >= ty.start && p.date <= ty.end), (p) => p.amount);
+    $('#pm-list').innerHTML = `<p class="adm-total">Received in tax year ${ty.label}: <b>${gbp(tyTotal)}</b></p>` +
+      table(['Date', 'Student', 'Amount', 'Method', 'Note', ''],
+        list.map((p) => [esc(fmtL(p.date)), esc(stName(p.student)), `<b>${gbp(p.amount)}</b>`, esc(p.method), cut(p.note, 50), btn('edit', 'Edit', p.id, 'payments')]),
+        'No payments recorded yet.');
+  }
+
+  function rExpenses() {
+    const ty = taxYear();
+    const list = S.expenses.slice().sort((a, b) => byDT(b, a));
+    const tyTotal = sum(list.filter((x) => x.date >= ty.start && x.date <= ty.end), (x) => x.amount);
+    $('#ex-list').innerHTML = `<p class="adm-total">Spent in tax year ${ty.label}: <b>${gbp(tyTotal)}</b></p>` +
+      table(['Date', 'What for', 'Category', 'Amount', ''],
+        list.map((x) => [esc(fmtL(x.date)), esc(x.desc), esc(x.category), `<b>${gbp(x.amount)}</b>`, btn('edit', 'Edit', x.id, 'expenses')]),
+        'No expenses yet.');
+  }
+
+  function rEnquiries() {
+    const order = { New: 0, Contacted: 1, Booked: 2, Declined: 3 };
+    const list = ENQ.slice().sort((a, b) => (order[a.status] ?? 4) - (order[b.status] ?? 4) || (b.date || '').localeCompare(a.date || ''));
+    $('#eq-list').innerHTML = table(['Received', 'From', 'Looking for', 'Message', 'Status', ''],
+      list.map((q) => [esc(fmtL(q.date)) + (q.source ? `<small>${esc(q.source)}</small>` : ''),
+        `<b>${esc(q.name)}</b>${q.email ? `<small>${esc(q.email)}</small>` : ''}${q.phone ? `<small>${esc(q.phone)}</small>` : ''}`,
+        esc([q.level, q.subject].filter(Boolean).join(' · ')),
+        cut(q.message, 120), pill(q.status || 'New'),
+        `<span class="adm-acts">${q.status === 'New' ? btn('enqstatus', 'Mark contacted', q.id, '', '', 'data-v="Contacted"') : ''}${q.status !== 'Booked' ? btn('convert', 'Make student', q.id, '', 'go') : ''}${btn('edit', 'Edit', q.id, 'enquiries')}</span>`]),
+      'No enquiries yet. Messages from your website will show up here.');
+  }
+
+  function rSetup() {
+    $('#set-stats').textContent = `${S.students.length} students, ${S.lessons.length} lessons, ${S.payments.length} payments, ${S.expenses.length} expenses, ${ENQ.length} enquiries.` +
+      (S.savedAt ? ' Last saved ' + new Date(S.savedAt).toLocaleString('en-GB') + '.' : '');
+  }
+  function fillSetup() {
+    if (!S) return;
+    const s = S.settings;
+    $('#set-name').value = s.name || ''; $('#set-business').value = s.business || ''; $('#set-email').value = s.email || '';
+    $('#set-bank').value = s.bank || ''; $('#set-terms').value = s.terms || ''; $('#set-aside').value = s.setAside ?? 20;
+  }
+  $('#set-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    S.settings = { ...S.settings, name: $('#set-name').value.trim(), business: $('#set-business').value.trim(), email: $('#set-email').value.trim(),
+      bank: $('#set-bank').value.trim(), terms: $('#set-terms').value.trim(), setAside: $('#set-aside').value === '' ? 20 : +$('#set-aside').value };
+    commit();
+  });
+
+  function render() {
+    if (!S) return;
+    $$('#adm-tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
+    $$('.adm-tab').forEach((d) => { d.hidden = d.dataset.tab !== tab; });
+    ({ overview: rOverview, students: rStudents, lessons: rLessons, payments: rPayments, expenses: rExpenses, enquiries: rEnquiries, setup: rSetup })[tab]();
+    const n = ENQ.filter((e) => e.status === 'New').length;
+    $('#adm-enq-n').textContent = n ? String(n) : '';
+  }
+  $('#st-q').addEventListener('input', rStudents);
+  $('#ls-st').addEventListener('change', rLessons);
+  $('#ls-status').addEventListener('change', rLessons);
+  $('#enq-refresh').addEventListener('click', async () => {
+    setStatus('Checking…');
+    try { const e = await api('/api/enquiries'); ENQ = Array.isArray(e) ? e : []; render(); setStatus('Up to date'); }
+    catch (err) { if (err.status === 401) showLogin(); else setStatus(err.message, true); }
+  });
+
+  /* --- Add / edit dialog --- */
+  const dlg = $('#adm-dlg');
+  let cur = null, delArm = false;
+  function fieldHTML([k, label, type = 'text', req, opts], v) {
+    v = v ?? ''; const r = req ? ' required' : '';
+    let input;
+    if (type === 'select') input = `<select name="${k}">${opts.map((o) => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    else if (type === 'student') input = `<select name="${k}"${r}><option value="">Choose a student</option>${S.students.slice().sort(byName)
+      .map((s) => `<option value="${esc(s.id)}"${s.id === v ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>`;
+    else if (type === 'textarea') input = `<textarea name="${k}">${esc(v)}</textarea>`;
+    else input = `<input name="${k}" type="${type}"${type === 'number' ? ' step="0.01" min="0" inputmode="decimal"' : ''} value="${esc(v)}"${r}>`;
+    return `<label class="${type === 'textarea' ? 'wide' : ''}">${esc(label)}${req ? ' *' : ''}${input}</label>`;
+  }
+  function openForm(col, id, preset) {
+    const src = col === 'enquiries' ? ENQ : S[col];
+    const item = id ? src.find((x) => x.id === id) : { ...DEF(col), ...(preset || {}) };
+    if (!item) return;
+    cur = { col, id: id || null, fromEnq: null };
+    const repeat = col === 'lessons' && !id ? `<label>Repeat weekly (number of lessons)<input name="_repeat" type="number" min="1" max="52" value="1"></label>` : '';
+    $('#adm-dlg-body').innerHTML = `<h3>${id ? 'Edit' : 'Add'} ${NOUN[col]}</h3><div class="adm-grid2">${F[col].map((f) => fieldHTML(f, item[f[0]])).join('')}${repeat}</div>`;
+    delArm = false; $('#adm-del').hidden = !id; $('#adm-del').textContent = 'Delete';
+    dlg.showModal();
+  }
+  $('#adm-cancel').addEventListener('click', () => dlg.close());
+  $('#adm-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target), { col, id, fromEnq } = cur, o = {};
+    F[col].forEach(([k, , type]) => { let v = String(fd.get(k) ?? '').trim(); if (type === 'number') v = v === '' ? '' : Math.round(+v * 100) / 100; o[k] = v; });
+    if (col === 'lessons' && o.fee === '') {
+      const st = stu(o.student);
+      o.fee = Math.round((+(st && st.rate) || 0) * ((+o.mins || 60) / 60) * 100) / 100;
+    }
+    const n = col === 'lessons' && !id ? Math.max(1, Math.min(52, +fd.get('_repeat') || 1)) : 1;
+    dlg.close();
+    if (col === 'enquiries') {
+      const old = id ? ENQ.find((x) => x.id === id) : { source: 'Added by hand' };
+      putEnq({ ...old, ...o, id: id || uid() });
+      return;
+    }
+    if (id) { const i = S[col].findIndex((x) => x.id === id); S[col][i] = { ...S[col][i], ...o }; }
+    else for (let k = 0; k < n; k++) {
+      const x = { ...o, id: uid() };
+      if (k) { const d = pd(o.date); d.setDate(d.getDate() + 7 * k); x.date = ymd(d); }
+      S[col].push(x);
+    }
+    commit();
+    if (fromEnq) { const q = ENQ.find((x) => x.id === fromEnq); if (q) putEnq({ ...q, status: 'Booked' }); }
+  });
+  $('#adm-del').addEventListener('click', async () => {
+    if (!delArm) { delArm = true; $('#adm-del').textContent = 'Click again to delete'; return; }
+    const { col, id } = cur; dlg.close();
+    if (col === 'enquiries') {
+      try { await api('/api/enquiries?id=' + encodeURIComponent(id), { method: 'DELETE' }); ENQ = ENQ.filter((x) => x.id !== id); render(); }
+      catch (err) { setStatus("Couldn't delete: " + err.message, true); }
+      return;
+    }
+    S[col] = S[col].filter((x) => x.id !== id);
+    commit();
+  });
+
+  /* --- Buttons inside the admin --- */
+  $('#adm').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b || !S) return;
+    const { act, col, id } = b.dataset;
+    if (act === 'add') openForm(col);
+    else if (act === 'edit') openForm(col, id);
+    else if (act === 'done') { const l = S.lessons.find((x) => x.id === id); if (l) { l.status = 'Done'; commit(); } }
+    else if (act === 'lesson') openForm('lessons', null, { student: id, mins: 60 });
+    else if (act === 'pay') { const owed = balance(id); openForm('payments', null, { student: id, amount: owed > 0 ? Math.round(owed * 100) / 100 : '' }); }
+    else if (act === 'invoice') openInvoice(id);
+    else if (act === 'enqstatus') { const q = ENQ.find((x) => x.id === id); if (q) putEnq({ ...q, status: b.dataset.v }); }
+    else if (act === 'convert') {
+      const q = ENQ.find((x) => x.id === id); if (!q) return;
+      openForm('students', null, { name: q.name, email: q.email, phone: q.phone, level: q.level || 'GCSE', subject: q.subject, notes: q.message });
+      cur.fromEnq = id;
+    }
+  });
+
+  /* --- Invoices --- */
+  const inv = $('#adm-inv');
+  const what = (l) => (l.status === 'Done' ? 'Lesson' : l.status.startsWith('Late') ? 'Late cancellation' : 'Missed lesson');
+  function invText() {
+    const id = $('#inv-st').value, from = $('#inv-from').value, to = $('#inv-to').value, s = stu(id) || {}, st = S.settings;
+    const ls = S.lessons.filter((l) => l.student === id && l.date >= from && l.date <= to && CHARGED.has(l.status)).sort(byDT);
+    const total = sum(ls, charge);
+    const paid = sum(S.payments.filter((p) => p.student === id && p.date >= from && p.date <= to), (p) => p.amount);
+    const due = Math.max(0, balance(id));
+    const initials = (s.name || 'X').split(/\s+/).map((w) => w[0] || '').join('').toUpperCase();
+    const row = (a, b, c) => a.padEnd(18) + b.padEnd(30) + c.padStart(12);
+    const L = [];
+    L.push(((st.business || st.name || 'Tutoring') + '  INVOICE').toUpperCase(), '');
+    L.push('Invoice no:  INV-' + (to || today()).replace(/-/g, '').slice(0, 6) + '-' + initials);
+    L.push('Date:        ' + fmtL(today()));
+    L.push('From:        ' + [st.name, st.email].filter(Boolean).join(', '));
+    L.push('To:          ' + (s.parent || s.name || ''));
+    if (s.parent) L.push('Student:     ' + s.name);
+    L.push('Period:      ' + fmtL(from) + ' to ' + fmtL(to), '');
+    L.push(row('Date', 'Item', 'Amount'), '-'.repeat(60));
+    ls.forEach((l) => L.push(row(fmtL(l.date), what(l) + ' (' + (l.mins || 60) + ' min)', gbp(l.fee))));
+    if (!ls.length) L.push('No charged lessons in this period.');
+    L.push('-'.repeat(60));
+    L.push(row('', 'Total for this period', gbp(total)));
+    if (paid) L.push(row('', 'Paid during this period', '-' + gbp(paid)));
+    L.push(row('', 'Balance now due', gbp(due)), '');
+    if (st.bank) L.push('How to pay', st.bank, '');
+    if (st.terms) L.push(st.terms, '');
+    L.push('Thank you!');
+    return L.join('\n');
+  }
+  const updInv = () => { $('#inv-out').textContent = invText(); };
+  function openInvoice(id) {
+    studentOptions($('#inv-st'), false);
+    if (id) $('#inv-st').value = id;
+    const t = new Date();
+    $('#inv-from').value = ymd(new Date(t.getFullYear(), t.getMonth(), 1));
+    $('#inv-to').value = ymd(new Date(t.getFullYear(), t.getMonth() + 1, 0));
+    updInv(); inv.showModal();
+    if (!S.settings.name && !S.settings.bank) setStatus('Tip: add your name and payment details in Setup so they show on invoices.');
+  }
+  ['#inv-st', '#inv-from', '#inv-to'].forEach((s) => $(s).addEventListener('change', updInv));
+  $('#inv-close').addEventListener('click', () => inv.close());
+  $('#inv-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(invText()); $('#inv-copy').textContent = 'Copied'; }
+    catch { $('#inv-copy').textContent = 'Select the text to copy'; }
+    setTimeout(() => { $('#inv-copy').textContent = 'Copy text'; }, 1800);
+  });
+  $('#inv-dl').addEventListener('click', () => download('invoice-' + ($('#inv-to').value || today()) + '.txt', invText(), 'text/plain'));
+  $('#inv-print').addEventListener('click', () => {
+    $('#adm-print').textContent = invText();
+    inv.close();
+    document.body.classList.add('printing');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing'), 500);
+  });
+
+  /* --- Backups --- */
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  const csv = (rows) => rows.map((r) => r.map((c) => { c = String(c ?? ''); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',')).join('\n');
+  $('#bk-json').addEventListener('click', () => {
+    const { v, ...data } = S;
+    download('tutoring-backup-' + today() + '.json', JSON.stringify({ exported: new Date().toISOString(), data, enquiries: ENQ }, null, 2), 'application/json');
+  });
+  $('#bk-csv').addEventListener('click', () => {
+    download('payments-' + today() + '.csv', csv([['Date', 'Student', 'Amount', 'Method', 'Note'], ...S.payments.slice().sort(byDT).map((p) => [p.date, stName(p.student), p.amount, p.method, p.note])]), 'text/csv');
+    setTimeout(() => download('expenses-' + today() + '.csv', csv([['Date', 'Description', 'Category', 'Amount'], ...S.expenses.slice().sort(byDT).map((x) => [x.date, x.desc, x.category, x.amount])]), 'text/csv'), 400);
+    setTimeout(() => download('lessons-' + today() + '.csv', csv([['Date', 'Time', 'Student', 'Minutes', 'Status', 'Fee', 'Topics'], ...S.lessons.slice().sort(byDT).map((l) => [l.date, l.time, stName(l.student), l.mins, l.status, l.fee, l.topics])]), 'text/csv'), 800);
+  });
+  let restore = null;
+  $('#bk-file').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text()); const d = j.data || j;
+      if (!LISTS.some((k) => Array.isArray(d[k]))) throw new Error('not a backup');
+      restore = { data: norm({ ...d }), enquiries: Array.isArray(j.enquiries) ? j.enquiries : [] };
+      $('#bk-msg').textContent = `Backup has ${restore.data.students.length} students and ${restore.data.lessons.length} lessons. This replaces everything currently saved.`;
+      $('#bk-confirm').hidden = false;
+    } catch { $('#bk-msg').textContent = "That file isn't a tutoring backup."; }
+  });
+  $('#bk-cancel').addEventListener('click', () => { restore = null; $('#bk-confirm').hidden = true; $('#bk-msg').textContent = ''; $('#bk-file').value = ''; });
+  $('#bk-apply').addEventListener('click', async () => {
+    if (!restore) return;
+    const v = S.v; S = restore.data; S.v = v; fillSetup(); commit();
+    for (const q of restore.enquiries) if (q && q.id) await putEnq(q);
+    restore = null; $('#bk-confirm').hidden = true; $('#bk-file').value = ''; $('#bk-msg').textContent = 'Backup restored.';
+  });
+
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
 </body>
 </html>
