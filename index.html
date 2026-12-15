@@ -1,10 +1,319 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ella | Computer Science and Maths Tutor, Brighton and Online</title>
+<meta name="description" content="One-to-one Computer Science, Python and Maths tutoring for GCSE, A-level and university students. Brighton and online.">
+<!-- Fonts (served from jsDelivr; falls back to system fonts if blocked) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --paper-2:#ede6d8;
+    --ink:#1c2230;
+    --ink-soft:#4a5263;
+    --line:#d8cfbd;
+    --accent:#e0592a;
+    --accent-ink:#ffffff;
+    --code-bg:#1c2230;
+    --code-ink:#e9e4d8;
+    --display:"Fraunces", Georgia, "Times New Roman", serif;
+    --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--display);font-weight:600;font-size:22px;text-decoration:none;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  nav a{font-size:15px;text-decoration:none;color:var(--ink-soft);margin-left:22px}
+  nav a:hover{color:var(--ink)}
+  nav a.cta{color:var(--accent-ink);background:var(--ink);padding:8px 14px;border-radius:999px}
+  nav a.cta:hover{background:var(--accent)}
+  @media (max-width:720px){nav a:not(.cta){display:none}}
+
+  /* Hero */
+  .hero{padding:72px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px}
+  h1 em{font-style:italic;font-weight:400}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:34em;margin:0 0 30px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px;border:1.5px solid var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--ink-soft)}
+  .facts li::before{content:"✓";color:var(--accent);font-weight:600;margin-right:6px}
+
+  .code-card{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:22px 22px 18px;font-family:var(--mono);font-size:14px;line-height:1.7;box-shadow:0 24px 48px -24px rgba(28,34,48,.45);transform:rotate(1.2deg)}
+  .code-card .dots{display:flex;gap:6px;margin-bottom:14px}
+  .code-card .dots i{width:10px;height:10px;border-radius:50%;background:#4a5263;display:block}
+  .code-card .dots i:first-child{background:var(--accent)}
+  .k{color:#f0a47f}.f{color:#9fc9e8}.c{color:#8a8f9c}.s{color:#c8d99a}
+  .code-card pre{margin:0;white-space:pre-wrap}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.code-card{transform:none}}
+
+  /* Sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,42px);letter-spacing:-.015em;line-height:1.1;margin:0 0 12px}
+  .section-intro{color:var(--ink-soft);max-width:40em;margin:0 0 40px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-family:var(--display);font-weight:600;font-size:23px;margin:6px 0 10px;line-height:1.2}
+  .card p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+  .about .creds{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+  .about .creds li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .about .creds b{display:block;font-weight:600}
+  .about .creds span{color:var(--ink-soft)}
+  @media (max-width:860px){.about{grid-template-columns:1fr}}
+
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .steps div{counter-increment:step}
+  .steps div::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:14px;color:var(--accent);display:block;margin-bottom:8px}
+  .steps h3{font-family:var(--display);font-size:21px;font-weight:600;margin:0 0 6px}
+  .steps p{margin:0;color:var(--ink-soft);font-size:15.5px}
+
+  table.rates{width:100%;border-collapse:collapse;background:#fffdf8;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .rates th,.rates td{text-align:left;padding:16px 22px;border-bottom:1px solid var(--line)}
+  .rates th{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;background:var(--paper-2)}
+  .rates td:last-child{font-family:var(--display);font-size:22px;font-weight:600;white-space:nowrap}
+  .rates tr:last-child td{border-bottom:0}
+  .note{font-size:14.5px;color:var(--ink-soft);margin-top:16px}
+
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--ink-soft);max-width:44em}
+
+  /* Contact */
+  .contact{background:var(--ink);color:var(--paper);border-top:0}
+  .contact h2{color:var(--paper)}
+  .contact .section-intro{color:#b9bcc6}
+  .contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+  @media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+  form{display:grid;gap:14px}
+  label{font-size:14px;color:#b9bcc6;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{min-height:120px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  button{font:inherit;font-weight:600;font-size:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;justify-self:start}
+  button:hover{background:#c94a1f}
+  .alt{margin-top:24px;font-size:15px;color:#b9bcc6}
+  .alt a{color:var(--paper)}
+  .small{font-size:13px;color:#8e93a0}
+
+  footer{background:var(--ink);color:#8e93a0;font-size:14px;padding:24px 0 40px;border-top:1px solid #2e3546}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
 </head>
+<body>
 
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Ella<span>.</span>tutoring</a>
+    <nav>
+      <a href="#subjects">Subjects</a>
+      <a href="#about">About</a>
+      <a href="#rates">Rates</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#contact">Book a free call</a>
+    </nav>
+  </div>
+</header>
 
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Brighton &amp; online · GCSE · A-level · University</p>
+        <h1>Computer Science &amp; Maths, <em>explained properly.</em></h1>
+        <p class="lede">One-to-one tutoring from a First Class Computer Science &amp; AI graduate, now doing postgraduate AI research at the University of Sussex. I help students understand the material, not just memorise it.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Book a free 15-minute call</a>
+          <a class="btn ghost" href="#subjects">See what I teach</a>
+        </div>
+        <ul class="facts">
+          <li>First Class BSc, Sussex</li>
+          <!-- EDIT: switch this to "Enhanced DBS checked" once your certificate arrives -->
+          <li>Enhanced DBS check (in progress)</li>
+          <li>Evenings &amp; weekends</li>
+        </ul>
+      </div>
+      <div class="code-card" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c"># your first lesson, roughly</span>
+<span class="k">def</span> <span class="f">lesson</span>(student):
+    gaps = find_gaps(student)
+    <span class="k">for</span> topic <span class="k">in</span> gaps:
+        explain(topic, <span class="s">"until it clicks"</span>)
+        practise(topic)
+    <span class="k">return</span> confidence
 
+<span class="c"># no magic, just a good plan</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <div class="wrap">
+      <h2>What I teach</h2>
+      <p class="section-intro">Online over video call with a shared screen and whiteboard, or in person around Brighton &amp; Hove.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">GCSE &amp; A-level</div>
+          <h3>Computer Science</h3>
+          <p>Algorithms, data structures, Boolean logic, networks and exam technique for AQA, OCR and Edexcel. I also give guidance on the A-level NEA project. The project itself stays the student's own work.</p>
+        </div>
+        <div class="card">
+          <div class="tag">All levels</div>
+          <h3>Python &amp; programming</h3>
+          <p>From first lines of code to writing clean, tested programs. Good for students who are stuck on coursework, or for adults learning from scratch.</p>
+        </div>
+        <div class="card">
+          <div class="tag">GCSE &amp; A-level</div>
+          <h3>Maths</h3>
+          <p>Algebra, calculus, statistics and problem-solving, with lots of worked examples and practice under exam conditions.</p>
+        </div>
+        <div class="card">
+          <div class="tag">University</div>
+          <h3>CS, ML &amp; AI modules</h3>
+          <p>Help with understanding machine learning, neural networks, linear algebra for ML and programming modules. I work in line with your university's academic-integrity rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>Hi, I'm Ella.</h2>
+        <p class="section-intro" style="margin-bottom:0">I'm a researcher, programmer and first-generation university student. I know what it's like to work things out without anyone at home to ask.</p>
+      </div>
+      <div>
+        <p>I graduated with First Class Honours in Computer Science and AI from the University of Sussex, and I'm now doing an MRes in Advanced Artificial Intelligence there, researching how spiking neural networks learn. Day to day I write Python, build robots and train models, so I can show students how what they're learning is actually used.</p>
+        <p>My lessons are patient and structured. I find the gaps, fix the foundations, then build up to exam-level questions. After each session students get short notes and a couple of practice tasks.</p>
+        <ul class="creds">
+          <li><b>MRes Advanced Artificial Intelligence</b><span>University of Sussex, in progress</span></li>
+          <li><b>BSc Computer Science &amp; AI, First Class Honours</b><span>University of Sussex, 2026</span></li>
+          <!-- EDIT: update once your certificate arrives -->
+          <li><b>Enhanced DBS check</b><span>Application in progress</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-intro">Simple, with no long contracts.</p>
+      <div class="steps">
+        <div><h3>Free intro call</h3><p>15 minutes to talk through goals, exam board and where things feel shaky.</p></div>
+        <div><h3>First lesson</h3><p>A relaxed session to find the gaps and agree a plan up to the exam.</p></div>
+        <div><h3>Regular sessions</h3><p>Weekly or fortnightly hour-long lessons, with notes and practice afterwards.</p></div>
+        <div><h3>Progress check-ins</h3><p>Short updates for parents every few weeks, if you'd like them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RATES -->
+  <section id="rates">
+    <div class="wrap">
+      <h2>Rates</h2>
+      <p class="section-intro">Per one-hour session. Online and in-person cost the same within Brighton &amp; Hove.</p>
+      <!-- EDIT: set your own prices -->
+      <table class="rates">
+        <thead><tr><th>Level</th><th>What's included</th><th>Per hour</th></tr></thead>
+        <tbody>
+          <tr><td>GCSE</td><td>Computer Science, Maths, Python</td><td>£40</td></tr>
+          <tr><td>A-level</td><td>Computer Science (incl. NEA guidance), Maths</td><td>£45</td></tr>
+          <tr><td>University</td><td>CS, ML &amp; AI modules, programming</td><td>£55</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Block of 5 sessions paid upfront: 10% off. Payment by bank transfer before each lesson. Free cancellation with 24 hours' notice.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="section-intro">If yours isn't here, just ask.</p>
+      <details><summary>Do you teach online or in person?</summary><p>Both. Online lessons use a video call with a shared whiteboard and code editor. In-person lessons are available around Brighton &amp; Hove.</p></details>
+      <details><summary>Which exam boards do you cover?</summary><p>AQA, OCR and Edexcel for GCSE and A-level. Tell me which one in our intro call and I'll plan lessons around that specification.</p></details>
+      <details><summary>Can you help with the A-level NEA project?</summary><p>Yes, within the exam board's rules. I can explain concepts, review your approach and help with debugging techniques, but I won't write any of the project for you. It has to be your own work.</p></details>
+      <details><summary>Are you DBS checked?</summary><p>I'm applying for an Enhanced DBS check, and I'm happy to show the certificate before the first lesson. For under-18s, a parent or guardian is welcome to sit in, and the camera stays on for online lessons.</p></details>
+      <details><summary>What's your cancellation policy?</summary><p>Cancel or reschedule for free with at least 24 hours' notice. Later cancellations are charged in full.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Book a free intro call</h2>
+        <p class="section-intro">Tell me a little about what you need and I'll get back to you within a day to find a time.</p>
+        <!-- EDIT: replace with your real email address -->
+        <p class="alt">Prefer email? <a href="mailto:hello@example.com">hello@example.com</a></p>
+        <p class="small">Your details are only used to reply to your enquiry.</p>
+      </div>
+      <!-- EDIT: sign up free at formspree.io, create a form, and replace YOUR_FORM_ID below -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="row">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>Level
+            <select name="level">
+              <option>GCSE</option><option>A-level</option><option>University</option><option>Adult / other</option>
+            </select>
+          </label>
+          <label>Subject
+            <select name="subject">
+              <option>Computer Science</option><option>Python / programming</option><option>Maths</option><option>ML / AI</option>
+            </select>
+          </label>
+        </div>
+        <label>What would you like help with?<textarea name="message" required></textarea></label>
+        <button type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ella · Private tutoring, Brighton &amp; online</span>
+    <span>Computer Science · Python · Maths · ML</span>
+  </div>
+</footer>
+
+</body>
 </html>
