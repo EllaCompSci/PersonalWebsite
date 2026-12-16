@@ -1,4 +1,4 @@
-// POST   /api/enquiries        (public)  -> new enquiry from the website form
+// POST   /api/enquiries        (public)  -> new enquiry from a website form (off unless ENQUIRY_FORM_OPEN=true)
 // GET    /api/enquiries        (admin)   -> all enquiries
 // PUT    /api/enquiries        (admin)   -> create or update one enquiry
 // DELETE /api/enquiries?id=... (admin)   -> delete one enquiry
@@ -13,6 +13,11 @@ const londonDate = () =>
 export default async function handler(req, res) {
   try {
     if (req.method === 'POST') {
+      // The public form is switched off. To turn it back on later, add the environment
+      // variable ENQUIRY_FORM_OPEN=true in Vercel (after adding a privacy notice) and redeploy.
+      if (process.env.ENQUIRY_FORM_OPEN !== 'true') {
+        return send(res, 403, { error: 'The enquiry form is closed. Please email instead.' });
+      }
       const b = await readBody(req);
       if (b._honey) return send(res, 200, { ok: true }); // bot trap
       const e = {
