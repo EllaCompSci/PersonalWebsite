@@ -127,8 +127,9 @@
 
   footer{background:var(--ink);color:#8e93a0;font-size:14px;padding:24px 0 40px;border-top:1px solid #2e3546}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-  #form-msg{min-height:1.4em;margin:0;font-size:15px;color:var(--paper)}
-  #form-msg.bad{color:#ffb4a0}
+  .email-cta{align-self:center}
+  .email-cta .btn{font-size:18px;padding:16px 34px}
+  .email-cta .btn.primary:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
   button:disabled{opacity:.6;cursor:wait}
 
   /* ===== Admin (only shown at /#admin) ===== */
@@ -385,33 +386,12 @@
     <div class="wrap">
       <div>
         <h2>Book a free intro call</h2>
-        <p class="section-intro">Tell me a little about what you need and I'll get back to you within a day to find a time.</p>
-        <p class="alt">Prefer email? <a href="mailto:ellaabennison@gmail.com">ellaabennison@gmail.com</a></p>
-        <p class="small">Your details are only used to reply to your enquiry.</p>
+        <p class="section-intro">Email me with a little about what you need: the level, the subject and what you'd like help with. I'll reply within a day to find a time.</p>
       </div>
-      <!-- Enquiries are saved to your admin (yoursite/#admin → Enquiries) by /api/enquiries -->
-      <form action="/api/enquiries" method="POST">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="row">
-          <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
-        </div>
-        <div class="row">
-          <label>Level
-            <select name="level">
-              <option>GCSE</option><option>A-level</option><option>University</option><option>Adult / other</option>
-            </select>
-          </label>
-          <label>Subject
-            <select name="subject">
-              <option>Computer Science</option><option>Python / programming</option><option>Maths</option><option>ML / AI</option>
-            </select>
-          </label>
-        </div>
-        <label>What would you like help with?<textarea name="message" required></textarea></label>
-        <button type="submit">Send enquiry</button>
-        <p id="form-msg" role="status"></p>
-      </form>
+      <div class="email-cta">
+        <a class="btn primary" href="mailto:ellaabennison@gmail.com?subject=Tutoring%20enquiry&amp;body=Level%20(GCSE%20%2F%20A-level%20%2F%20University)%3A%20%0ASubject%3A%20%0AWhat%20I'd%20like%20help%20with%3A%20%0A">Email me</a>
+        <p class="alt">Or write to <a href="mailto:ellaabennison@gmail.com">ellaabennison@gmail.com</a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -495,7 +475,7 @@
 
       <div class="adm-tab" data-tab="enquiries">
         <h2>Enquiries</h2>
-        <p class="adm-sub">Messages from your website's contact form appear here automatically. You can also add ones that came by text or word of mouth.</p>
+        <p class="adm-sub">Keep track of people who've got in touch by email, text or word of mouth.</p>
         <div class="adm-tools">
           <button type="button" class="adm-btn" data-act="add" data-col="enquiries">Add enquiry</button>
           <button type="button" class="adm-ghost" id="enq-refresh">Check for new</button>
@@ -571,33 +551,6 @@
 <div id="adm-print"></div>
 
 <script>
-/* ---------- Contact form: saves the enquiry to your admin ---------- */
-{
-  const cf = document.querySelector('#contact form');
-  const msg = document.getElementById('form-msg');
-  cf.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const body = Object.fromEntries(new FormData(cf).entries());
-    const btn = cf.querySelector('button[type=submit]');
-    btn.disabled = true; btn.textContent = 'Sending…';
-    msg.className = ''; msg.textContent = '';
-    let ok = false, error = '';
-    try {
-      const r = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      ok = r.ok;
-      if (!ok) error = ((await r.json().catch(() => ({}))).error) || '';
-    } catch {}
-    btn.disabled = false; btn.textContent = 'Send enquiry';
-    if (ok) {
-      cf.reset();
-      msg.textContent = "Thanks! Your message has been sent. I'll reply within a day.";
-    } else {
-      msg.className = 'bad';
-      msg.textContent = error || "Sorry, that didn't send. Please email me instead.";
-    }
-  });
-}
-
 /* ---------- Admin ---------- */
 {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -884,7 +837,7 @@
         esc([q.level, q.subject].filter(Boolean).join(' · ')),
         cut(q.message, 120), pill(q.status || 'New'),
         `<span class="adm-acts">${q.status === 'New' ? btn('enqstatus', 'Mark contacted', q.id, '', '', 'data-v="Contacted"') : ''}${q.status !== 'Booked' ? btn('convert', 'Make student', q.id, '', 'go') : ''}${btn('edit', 'Edit', q.id, 'enquiries')}</span>`]),
-      'No enquiries yet. Messages from your website will show up here.');
+      'No enquiries yet.');
   }
 
   function rSetup() {
