@@ -389,13 +389,9 @@
         <p class="alt">Prefer email? <a href="mailto:ellaabennison@gmail.com">ellaabennison@gmail.com</a></p>
         <p class="small">Your details are only used to reply to your enquiry.</p>
       </div>
-      <!-- Sends enquiries to your Gmail via FormSubmit (formsubmit.co).
-           The first submission triggers a one-time activation email; click the link in it.
-           After that, you can swap the address below for the random alias FormSubmit gives you. -->
-      <form action="https://formsubmit.co/ellaabennison@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New tutoring enquiry">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <!-- Enquiries are saved to your admin (yoursite/#admin → Enquiries) by /api/enquiries -->
+      <form action="/api/enquiries" method="POST">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row">
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
@@ -575,7 +571,7 @@
 <div id="adm-print"></div>
 
 <script>
-/* ---------- Contact form: saves to your admin and emails you ---------- */
+/* ---------- Contact form: saves the enquiry to your admin ---------- */
 {
   const cf = document.querySelector('#contact form');
   const msg = document.getElementById('form-msg');
@@ -585,30 +581,19 @@
     const btn = cf.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'Sending…';
     msg.className = ''; msg.textContent = '';
-    let saved = false, emailed = false;
+    let ok = false, error = '';
     try {
       const r = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      if (r.status === 400 || r.status === 429) {
-        const j = await r.json().catch(() => ({}));
-        msg.className = 'bad'; msg.textContent = j.error || 'Something went wrong.';
-        btn.disabled = false; btn.textContent = 'Send enquiry';
-        return;
-      }
-      saved = r.ok;
-    } catch {}
-    try {
-      const r = await fetch(cf.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body)
-      });
-      emailed = r.ok;
+      ok = r.ok;
+      if (!ok) error = ((await r.json().catch(() => ({}))).error) || '';
     } catch {}
     btn.disabled = false; btn.textContent = 'Send enquiry';
-    if (saved || emailed) {
+    if (ok) {
       cf.reset();
       msg.textContent = "Thanks! Your message has been sent. I'll reply within a day.";
     } else {
       msg.className = 'bad';
-      msg.textContent = 'Sorry, that didn\'t send. Please email me instead.';
+      msg.textContent = error || "Sorry, that didn't send. Please email me instead.";
     }
   });
 }
