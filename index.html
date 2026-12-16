@@ -343,7 +343,7 @@
       <p class="section-intro">Simple, with no long contracts.</p>
       <div class="steps">
         <div><h3>Free intro call</h3><p>15 minutes to talk through goals, exam board and where things feel shaky.</p></div>
-        <div><h3>First lesson</h3><p>A relaxed session to find the gaps and agree to a plan up to the exam.</p></div>
+        <div><h3>First lesson</h3><p>A relaxed session to find the gaps and agree a plan up to the exam.</p></div>
         <div><h3>Regular sessions</h3><p>Weekly or fortnightly hour-long lessons, with notes and practice afterwards.</p></div>
         <div><h3>Progress check-ins</h3><p>Short updates for parents every few weeks, if you'd like them.</p></div>
       </div>
@@ -364,7 +364,7 @@
           <tr><td>University</td><td>CS, ML &amp; AI modules, programming</td><td>£40</td></tr>
         </tbody>
       </table>
-      <p class="note">Block of 5 sessions paid upfront: 10% off. Payment by bank transfer before each lesson. Free cancellation with 24 hours' notice.</p>
+      <p class="note">Block of 5 sessions paid upfront: 10% off. Payment by bank transfer before each lesson. Free cancellation with 24 hours' notice. <a href="/terms.html">Full terms</a>.</p>
     </div>
   </section>
 
@@ -391,6 +391,7 @@
       <div class="email-cta">
         <a class="btn primary" href="mailto:ellaabennison@gmail.com?subject=Tutoring%20enquiry&amp;body=Level%20(GCSE%20%2F%20A-level%20%2F%20University)%3A%20%0ASubject%3A%20%0AWhat%20I'd%20like%20help%20with%3A%20%0A">Email me</a>
         <p class="alt">Or write to <a href="mailto:ellaabennison@gmail.com">ellaabennison@gmail.com</a></p>
+        <p class="small">See my <a href="/privacy.html" style="color:inherit">privacy notice</a> for how I use your details, and my <a href="/terms.html" style="color:inherit">terms</a> for bookings and cancellations.</p>
       </div>
     </div>
   </section>
@@ -398,7 +399,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ella Bennison · Private tutoring, Brighton &amp; online</span>
+    <span>© 2026 Ella Bennison · Private tutoring, Brighton &amp; online · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/privacy.html" style="color:inherit">Privacy</a></span>
     <span>Computer Science · Python · Maths · ML</span>
   </div>
 </footer>
@@ -478,7 +479,7 @@
         <p class="adm-sub">Keep track of people who've got in touch by email, text or word of mouth.</p>
         <div class="adm-tools">
           <button type="button" class="adm-btn" data-act="add" data-col="enquiries">Add enquiry</button>
-          <button type="button" class="adm-ghost" id="enq-refresh">Check for new</button>
+          <button type="button" class="adm-ghost" data-act="tpl" data-v="reply">Reply templates</button>
         </div>
         <div id="eq-list"></div>
       </div>
@@ -492,6 +493,7 @@
             <label>Your name<input id="set-name" autocomplete="name"></label>
             <label>Business name<input id="set-business" placeholder="Ella Bennison Tutoring"></label>
             <label>Email on invoices<input id="set-email" type="email"></label>
+            <label>Address on invoices and booking emails<textarea id="set-address" placeholder="A postal address you're happy to share with clients"></textarea></label>
             <label>Payment details shown on invoices<textarea id="set-bank" placeholder="Bank transfer to: Name, sort code, account number"></textarea></label>
             <label>Terms<textarea id="set-terms" placeholder="Payment due within 7 days. Cancellations with under 24 hours' notice are charged in full."></textarea></label>
             <label>Set aside for tax (% of profit)<input id="set-aside" type="number" min="0" max="60" step="1"></label>
@@ -544,6 +546,40 @@
         <button type="button" class="adm-ghost" id="inv-print">Print or save PDF</button>
         <button type="button" class="adm-ghost" id="inv-dl">Download .txt</button>
         <button type="button" class="adm-ghost" id="inv-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="adm-tpl">
+    <form method="dialog" onsubmit="return false">
+      <div class="adm-dbody">
+        <h3>Email templates</h3>
+        <div class="adm-grid2">
+          <label class="wide">Template
+            <select id="tp-kind">
+              <option value="reply">First reply to an enquiry</option>
+              <option value="booking">Booking confirmation (send before the first lesson)</option>
+            </select>
+          </label>
+          <label>Their name<input id="tp-name"></label>
+          <label>Their email<input id="tp-email" type="email"></label>
+          <label>Student's name<input id="tp-student"></label>
+          <label>Level
+            <select id="tp-level"><option>GCSE</option><option>A-level</option><option>University</option><option>Adult</option></select>
+          </label>
+          <label>Subject<input id="tp-subject" placeholder="Computer Science"></label>
+          <label>Rate per hour (£)<input id="tp-rate" type="number" min="0" step="0.5"></label>
+          <label class="tp-b">When<input id="tp-when" placeholder="Weekly, Tuesdays 5–6pm, from 13 January"></label>
+          <label class="tp-b">Where
+            <select id="tp-where"><option>Online (video call)</option><option>In person at your home</option></select>
+          </label>
+        </div>
+        <pre id="tp-out" class="adm-pre"></pre>
+      </div>
+      <div class="adm-actions">
+        <button type="button" class="adm-btn" id="tp-copy">Copy email</button>
+        <a class="adm-ghost" id="tp-open" href="#" style="text-decoration:none">Open in email app</a>
+        <button type="button" class="adm-ghost" id="tp-close">Close</button>
       </div>
     </form>
   </dialog>
@@ -781,7 +817,7 @@
           String(n),
           b > 0.005 ? `<span class="adm-owe">${gbp(b)} owed</span>` : b < -0.005 ? `${gbp(-b)} in credit` : 'Paid up',
           pill(s.status || 'Active'),
-          `<span class="adm-acts">${btn('edit', 'Edit', s.id, 'students')}${btn('lesson', '+ Lesson', s.id)}${btn('pay', 'Payment', s.id)}${btn('invoice', 'Invoice', s.id)}</span>`];
+          `<span class="adm-acts">${btn('edit', 'Edit', s.id, 'students')}${btn('lesson', '+ Lesson', s.id)}${btn('pay', 'Payment', s.id)}${btn('invoice', 'Invoice', s.id)}${btn('tpl', 'Booking email', s.id, 'students', '', 'data-v="booking"')}</span>`];
       }),
       q ? 'No students match that search.' : 'No students yet. Add your first one above.');
   }
@@ -836,7 +872,7 @@
         `<b>${esc(q.name)}</b>${q.email ? `<small>${esc(q.email)}</small>` : ''}${q.phone ? `<small>${esc(q.phone)}</small>` : ''}`,
         esc([q.level, q.subject].filter(Boolean).join(' · ')),
         cut(q.message, 120), pill(q.status || 'New'),
-        `<span class="adm-acts">${q.status === 'New' ? btn('enqstatus', 'Mark contacted', q.id, '', '', 'data-v="Contacted"') : ''}${q.status !== 'Booked' ? btn('convert', 'Make student', q.id, '', 'go') : ''}${btn('edit', 'Edit', q.id, 'enquiries')}</span>`]),
+        `<span class="adm-acts">${btn('tpl', 'Reply', q.id, 'enquiries', '', 'data-v="reply"')}${q.status === 'New' ? btn('enqstatus', 'Mark contacted', q.id, '', '', 'data-v="Contacted"') : ''}${q.status !== 'Booked' ? btn('convert', 'Make student', q.id, '', 'go') : ''}${btn('edit', 'Edit', q.id, 'enquiries')}</span>`]),
       'No enquiries yet.');
   }
 
@@ -847,12 +883,12 @@
   function fillSetup() {
     if (!S) return;
     const s = S.settings;
-    $('#set-name').value = s.name || ''; $('#set-business').value = s.business || ''; $('#set-email').value = s.email || '';
+    $('#set-name').value = s.name || ''; $('#set-business').value = s.business || ''; $('#set-email').value = s.email || ''; $('#set-address').value = s.address || '';
     $('#set-bank').value = s.bank || ''; $('#set-terms').value = s.terms || ''; $('#set-aside').value = s.setAside ?? 20;
   }
   $('#set-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    S.settings = { ...S.settings, name: $('#set-name').value.trim(), business: $('#set-business').value.trim(), email: $('#set-email').value.trim(),
+    S.settings = { ...S.settings, name: $('#set-name').value.trim(), business: $('#set-business').value.trim(), email: $('#set-email').value.trim(), address: $('#set-address').value.trim(),
       bank: $('#set-bank').value.trim(), terms: $('#set-terms').value.trim(), setAside: $('#set-aside').value === '' ? 20 : +$('#set-aside').value };
     commit();
   });
@@ -868,11 +904,6 @@
   $('#st-q').addEventListener('input', rStudents);
   $('#ls-st').addEventListener('change', rLessons);
   $('#ls-status').addEventListener('change', rLessons);
-  $('#enq-refresh').addEventListener('click', async () => {
-    setStatus('Checking…');
-    try { const e = await api('/api/enquiries'); ENQ = Array.isArray(e) ? e : []; render(); setStatus('Up to date'); }
-    catch (err) { if (err.status === 401) showLogin(); else setStatus(err.message, true); }
-  });
 
   /* --- Add / edit dialog --- */
   const dlg = $('#adm-dlg');
@@ -944,6 +975,7 @@
     else if (act === 'lesson') openForm('lessons', null, { student: id, mins: 60 });
     else if (act === 'pay') { const owed = balance(id); openForm('payments', null, { student: id, amount: owed > 0 ? Math.round(owed * 100) / 100 : '' }); }
     else if (act === 'invoice') openInvoice(id);
+    else if (act === 'tpl') openTpl(b.dataset.v, col, id);
     else if (act === 'enqstatus') { const q = ENQ.find((x) => x.id === id); if (q) putEnq({ ...q, status: b.dataset.v }); }
     else if (act === 'convert') {
       const q = ENQ.find((x) => x.id === id); if (!q) return;
@@ -968,6 +1000,7 @@
     L.push('Invoice no:  INV-' + (to || today()).replace(/-/g, '').slice(0, 6) + '-' + initials);
     L.push('Date:        ' + fmtL(today()));
     L.push('From:        ' + [st.name, st.email].filter(Boolean).join(', '));
+    if (st.address) st.address.split(/\n+/).forEach((a) => L.push('             ' + a.trim()));
     L.push('To:          ' + (s.parent || s.name || ''));
     if (s.parent) L.push('Student:     ' + s.name);
     L.push('Period:      ' + fmtL(from) + ' to ' + fmtL(to), '');
@@ -991,7 +1024,7 @@
     $('#inv-from').value = ymd(new Date(t.getFullYear(), t.getMonth(), 1));
     $('#inv-to').value = ymd(new Date(t.getFullYear(), t.getMonth() + 1, 0));
     updInv(); inv.showModal();
-    if (!S.settings.name && !S.settings.bank) setStatus('Tip: add your name and payment details in Setup so they show on invoices.');
+    if (!S.settings.name || !S.settings.bank || !S.settings.address) setStatus('Tip: add your name, address and payment details in Setup so they show on invoices.');
   }
   ['#inv-st', '#inv-from', '#inv-to'].forEach((s) => $(s).addEventListener('change', updInv));
   $('#inv-close').addEventListener('click', () => inv.close());
@@ -1007,6 +1040,87 @@
     document.body.classList.add('printing');
     window.print();
     setTimeout(() => document.body.classList.remove('printing'), 500);
+  });
+
+  /* --- Email templates --- */
+  const tpl = $('#adm-tpl');
+  const RATES = { GCSE: 30, 'A-level': 35, University: 40, Adult: 35 };
+  const site = () => location.origin;
+  function tplText() {
+    const st = S.settings, v = (id) => $(id).value.trim();
+    const name = v('#tp-name') || 'there', me = st.name || 'Ella';
+    const what = [v('#tp-level'), v('#tp-subject')].filter(Boolean).join(' ');
+    if ($('#tp-kind').value === 'reply') {
+      return { subject: 'Re: Tutoring enquiry', body: [
+        `Hi ${name},`, '',
+        `Thanks for getting in touch! I'd be happy to help${what ? ' with ' + what : ''}.`, '',
+        "The first step is a free 15-minute intro call, where we can talk through goals, the exam board and where things feel tricky. Could you let me know a couple of times that suit you?", '',
+        `In the meantime, my prices and booking terms are here: ${site()}/terms.html`,
+        `And this explains how I look after your details: ${site()}/privacy.html`, '',
+        'Best wishes,', me].join('\n') };
+    }
+    const rate = +v('#tp-rate') || 0, block = Math.round(rate * 5 * 0.9 * 100) / 100;
+    const lines = [
+      `Hi ${name},`, '',
+      'Thanks for the chat! Here are the details of the lessons we discussed. Please reply "I accept" to confirm the booking.', '',
+      `Student: ${v('#tp-student') || '(student name)'}`,
+      `Lessons: ${what || '(level and subject)'}, 60 minutes`,
+      `When: ${v('#tp-when') || '(day and time)'}`,
+      `Where: ${v('#tp-where')}`,
+      `Price: ${gbp(rate)} per lesson, or ${gbp(block)} for a block of 5 paid upfront (10% off)`,
+      'Payment: by bank transfer before each lesson.'];
+    if (st.bank) lines.push(st.bank);
+    lines.push('',
+      "Cancellations: free with at least 24 hours' notice. Later cancellations and missed lessons are charged in full.", '',
+      'Your right to cancel: you can cancel this booking within 14 days of accepting it, without giving a reason, by emailing me. I will refund anything you have paid for lessons you have not had.',
+      'If you would like lessons to start within those 14 days, please say so when you reply. If you then cancel, you will only pay for lessons already given.', '',
+      `Full terms: ${site()}/terms.html`,
+      `Privacy notice: ${site()}/privacy.html`, '',
+      `${me}, self-employed tutor`);
+    if (st.email) lines.push(st.email);
+    if (st.address) lines.push(st.address.replace(/\n+/g, ', '));
+    else lines.push('(add your address in Admin > Setup)');
+    return { subject: `Booking confirmation: ${what || 'tutoring'} with ${me}`, body: lines.join('\n') };
+  }
+  function updTpl() {
+    const booking = $('#tp-kind').value === 'booking';
+    $$('.tp-b').forEach((el) => { el.hidden = !booking; });
+    $('#tp-rate').closest('label').hidden = !booking;
+    $('#tp-student').closest('label').hidden = !booking;
+    const t = tplText();
+    $('#tp-out').textContent = 'Subject: ' + t.subject + '\n\n' + t.body;
+    const to = $('#tp-email').value.trim();
+    $('#tp-open').href = 'mailto:' + encodeURIComponent(to).replace('%40', '@') + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.body);
+  }
+  function openTpl(kind, col, id) {
+    ['#tp-name', '#tp-email', '#tp-student', '#tp-subject', '#tp-when'].forEach((s) => { $(s).value = ''; });
+    let level = 'GCSE', rate = '';
+    if (col === 'enquiries') {
+      const q = ENQ.find((x) => x.id === id) || {};
+      $('#tp-name').value = (q.name || '').split(' ')[0]; $('#tp-email').value = q.email || '';
+      $('#tp-subject').value = q.subject || ''; level = q.level || level;
+    } else if (col === 'students') {
+      const s = stu(id) || {};
+      const contact = s.parent ? s.parentContact : s.email;
+      $('#tp-name').value = (s.parent || s.name || '').split(' ')[0];
+      $('#tp-email').value = contact && contact.includes('@') ? contact : '';
+      $('#tp-student').value = s.name || ''; $('#tp-subject').value = s.subject || '';
+      level = s.level || level; rate = s.rate;
+    }
+    if (![...$('#tp-level').options].some((o) => o.value === level)) level = 'Adult';
+    $('#tp-level').value = level;
+    $('#tp-rate').value = rate !== '' && rate != null ? rate : RATES[level];
+    $('#tp-kind').value = kind || 'reply';
+    updTpl(); tpl.showModal();
+  }
+  ['#tp-kind', '#tp-name', '#tp-email', '#tp-student', '#tp-level', '#tp-subject', '#tp-rate', '#tp-when', '#tp-where'].forEach((s) => $(s).addEventListener('input', updTpl));
+  $('#tp-level').addEventListener('change', () => { $('#tp-rate').value = RATES[$('#tp-level').value]; updTpl(); });
+  $('#tp-close').addEventListener('click', () => tpl.close());
+  $('#tp-copy').addEventListener('click', async () => {
+    const t = tplText();
+    try { await navigator.clipboard.writeText(t.body); $('#tp-copy').textContent = 'Copied (paste the subject separately)'; }
+    catch { $('#tp-copy').textContent = 'Select the text to copy'; }
+    setTimeout(() => { $('#tp-copy').textContent = 'Copy email'; }, 2200);
   });
 
   /* --- Backups --- */
